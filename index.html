@@ -776,14 +776,13 @@
   function buildSliders() {
     const days = wd(cachedData);
     document.getElementById('sliders').innerHTML = TEAM.map((name, i) => {
-      const lastEntry = [...days].reverse().find(e => e.scores[name] != null);
-      const defaultVal = lastEntry ? lastEntry.scores[name] : 7;
+      const defaultVal = 5;
       return `
       <div class="person-entry">
         <button class="toggle-btn" id="tog_${i}" onclick="togglePresence(${i})">✓</button>
         <div class="entry-name" id="nam_${i}">${name}</div>
         <div class="slider-wrap" id="sw_${i}">
-          <input type="range" min="1" max="10" value="${defaultVal}" id="sl_${i}"
+          <input type="range" min="1" max="10" step="0.5" value="${defaultVal}" id="sl_${i}"
             oninput="document.getElementById('bd_${i}').textContent=this.value">
           <div class="score-badge" id="bd_${i}">${defaultVal}</div>
         </div>
